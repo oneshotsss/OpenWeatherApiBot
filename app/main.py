@@ -28,7 +28,6 @@ async def weather(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         await update.message.reply_text(f"error: {e}")
 
-# Створюємо бота
 app = ApplicationBuilder().token(telegram_key).build()
 app.add_handler(CommandHandler("weather", weather))
 app.run_polling()
