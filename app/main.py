@@ -14,7 +14,6 @@ async def weather(update: Update, context: ContextTypes.DEFAULT_TYPE):
         response = requests.get(url)
         data = response.json()
 
-        # Перевіряємо, чи місто існує
         if response.status_code != 200:
             await update.message.reply_text(f"City '{city}' has not found!")
             return
